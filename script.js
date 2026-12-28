@@ -99,7 +99,7 @@ function stayCard(item) {
     <article class="stay-card">
       <div class="image-wrap">
         ${link ? `<a class="image-link" href="${link}" target="_blank" rel="noopener">${media}</a>` : media}
-        <button class="heart-button" type="button" aria-label="Save listing">${heartIcon}</button>
+        <button class="heart-button" type="button" data-id="${image}" aria-label="Save ${title}" aria-pressed="false">${heartIcon}</button>
       </div>
       <div class="card-line">
         <h3 class="card-title">${link ? `<a href="${link}" target="_blank" rel="noopener">${title}</a>` : title}</h3>

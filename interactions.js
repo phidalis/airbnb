@@ -89,3 +89,42 @@ document.addEventListener('keydown', (event) => {
     }
   }
 });
+
+// Keep carousel arrows in step with the scroll position
+function syncArrows() {
+  document.querySelectorAll('[aria-roledescription="carousel"]').forEach((carousel) => {
+    const track = findScrollTrack(carousel);
+    if (!track) return;
+    const max = track.scrollWidth - track.clientWidth;
+    carousel.querySelectorAll('button[aria-label^="Previous in"]').forEach((b) => { b.disabled = track.scrollLeft <= 4; });
+    carousel.querySelectorAll('button[aria-label^="Next in"]').forEach((b) => { b.disabled = track.scrollLeft >= max - 4; });
+  });
+}
+document.addEventListener('scroll', syncArrows, { capture: true, passive: true });
+window.addEventListener('resize', syncArrows);
+window.addEventListener('load', syncArrows);
+
+// Grey box for any picture that is missing
+const missingImage = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#e4e4e4"/></svg>');
+function useFallback(img) {
+  if (img.src === missingImage) return;
+  img.removeAttribute('srcset');
+  img.closest('picture')?.querySelectorAll('source').forEach((source) => source.remove());
+  img.src = missingImage;
+}
+document.addEventListener('error', (event) => {
+  if (event.target.tagName === 'IMG') useFallback(event.target);
+}, true);
+document.querySelectorAll('img').forEach((img) => {
+  if (img.complete && !img.naturalWidth) useFallback(img);
+});
+
+// The saved page froze the "Prices include all fees" notice on screen: close it after a few seconds
+setTimeout(() => {
+  const label = [...document.querySelectorAll('span')].filter((el) => el.textContent === 'Prices include all fees').pop();
+  let notice = null;
+  for (let el = label; el && el !== document.body; el = el.parentElement) {
+    if (getComputedStyle(el).position !== 'static') notice = el; // outermost positioned wrapper
+  }
+  if (notice) notice.style.display = 'none';
+}, 4000);
