@@ -543,6 +543,12 @@ svg {
   background: var(--soft);
 }
 
+.image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .stay-card img,
 .service-card img {
   width: 100%;
@@ -571,6 +577,7 @@ svg {
 
 .heart-button {
   position: absolute;
+  z-index: 2;
   top: 10px;
   right: 10px;
   width: 32px;

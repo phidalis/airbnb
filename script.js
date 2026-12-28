@@ -25,7 +25,7 @@ const exploreItems = [
 ];
 
 const nanyukiStays = [
-  ["stay-n1.jpg", "Apartment in Nanyuki", "KSh 2,485", "4.8", ""],
+  ["stay-n1.jpg", "Apartment in Nanyuki", "KSh 2,485", "4.8", "", "https://www.airbnb.com/rooms/1826306300840287354?check_in=2027-01-01&check_out=2027-01-03&photo_id=2918110647&source_impression_id=p3_47e767fb-d16c-4193-af67-e0558efe6947_1826306300840287354_0&previous_page_section_name=1000"],
   ["stay-n2.jpg", "Apartment in Nanyuki", "KSh 5,886", "4.81", "Guest favorite"],
   ["stay-n3.jpg", "Apartment in Nanyuki", "KSh 2,093", "4.79", ""],
   ["stay-n4.jpg", "Apartment in Nanyuki", "KSh 4,120", "4.92", "Guest favorite"],
@@ -92,16 +92,17 @@ const photographyServices = [
 ];
 
 function stayCard(item) {
-  const [image, title, price, rating, badge] = item;
+  const [image, title, price, rating, badge, link] = item;
+  const media = `<img src="images/${image}" alt="${title}" loading="lazy">
+        ${badge ? `<span class="guest-favorite">${badge}</span>` : ""}`;
   return `
     <article class="stay-card">
       <div class="image-wrap">
-        <img src="images/${image}" alt="${title}" loading="lazy">
-        ${badge ? `<span class="guest-favorite">${badge}</span>` : ""}
-        <button class="heart-button" type="button" data-id="${image}" aria-label="Save ${title}, ${price}" aria-pressed="false">${heartIcon}</button>
+        ${link ? `<a class="image-link" href="${link}" target="_blank" rel="noopener">${media}</a>` : media}
+        <button class="heart-button" type="button" aria-label="Save listing">${heartIcon}</button>
       </div>
       <div class="card-line">
-        <h3 class="card-title">${title}</h3>
+        <h3 class="card-title">${link ? `<a href="${link}" target="_blank" rel="noopener">${title}</a>` : title}</h3>
         <span class="card-rating">${starIcon}${rating}</span>
       </div>
       <p class="card-price"><strong>${price}</strong> for 1 night</p>
